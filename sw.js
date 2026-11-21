@@ -1,17 +1,24 @@
-/* أذكارك - Service Worker (offline-first) */
-const CACHE = "athkark-v15";
+/* أذكارك - Service Worker (offline-first, multi-page) */
+const CACHE = "athkark-v16";
 const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./logo.png",
-  "./cover.jpg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./apple-touch-icon.png",
-  "./favicon-32.png",
-  "./favicon-16.png"
+  "/",
+  "/index.html",
+  "/styles.css",
+  "/app.js",
+  "/manifest.json",
+  "/Athkar/",
+  "/QuranReading/",
+  "/QuranListening/",
+  "/Sadaqah/",
+  "/Aboutus/",
+  "/logo.png",
+  "/cover.jpg",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon-maskable-512.png",
+  "/apple-touch-icon.png",
+  "/favicon-32.png",
+  "/favicon-16.png"
 ];
 
 self.addEventListener("install", (e) => {
@@ -35,17 +42,19 @@ self.addEventListener("fetch", (e) => {
   // Quran audio: let the browser stream directly (range requests), never cache.
   if (req.url.indexOf("/quran/") !== -1) return;
 
-  // Navigations (the HTML app shell): network-first so updates show,
-  // fall back to cache when offline.
+  // Navigations (page shells): network-first so updates show; fall back to the
+  // cached page for that URL when offline, then to the home shell.
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("./index.html", copy));
+          caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("/index.html"))
+        )
     );
     return;
   }

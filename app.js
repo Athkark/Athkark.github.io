@@ -515,10 +515,11 @@
       var count = c.querySelectorAll(".dhikr").length;
       var title = c.getAttribute("data-title") || "";
       var icon = c.getAttribute("data-icon") || "📿";
+      var countTxt = count === 1 ? "ذكر واحد" : count === 2 ? "ذكران" : ar(count) + " أذكار";
       return '<div class="qcard athcard" data-i="'+i+'" role="button" tabindex="0" aria-label="'+title+'">'
         +   '<span class="ath-ic" aria-hidden="true">'+icon+'</span>'
         +   '<span class="qname">'+title+'</span>'
-        +   '<span class="qmeta">'+ar(count)+' أذكار</span>'
+        +   '<span class="qmeta">'+countTxt+'</span>'
         + '</div>';
     }).join("");
 

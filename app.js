@@ -496,61 +496,18 @@
     }catch(e){}
   })();
 
-  /* ---------- Athkar categories (أذكار متنوعة) ---------- */
+  /* ---------- Athkar index (أذكار متنوعة) — filter the static category grid ---------- */
   (function(){
-    var scr = document.getElementById("athkar");
-    if(!scr) return;
     var grid = document.getElementById("ath-grid");
-    var reader = document.getElementById("ath-reader");
-    var body = document.getElementById("ath-body");
-    var catName = document.getElementById("ath-cat-name");
     var search = document.getElementById("ath-search");
-    var cats = Array.prototype.slice.call(document.querySelectorAll(".athkar-source .athkar-cat"));
-    if(!grid || !cats.length) return;
-
-    scr.classList.add("active");
-    scr.setAttribute("aria-hidden", "false");
-
-    grid.innerHTML = cats.map(function(c, i){
-      var count = c.querySelectorAll(".dhikr").length;
-      var title = c.getAttribute("data-title") || "";
-      var icon = c.getAttribute("data-icon") || "📿";
-      var countTxt = count === 1 ? "ذكر واحد" : count === 2 ? "ذكران" : ar(count) + " أذكار";
-      return '<div class="qcard athcard" data-i="'+i+'" role="button" tabindex="0" aria-label="'+title+'">'
-        +   '<span class="ath-ic" aria-hidden="true">'+icon+'</span>'
-        +   '<span class="qname">'+title+'</span>'
-        +   '<span class="qmeta">'+countTxt+'</span>'
-        + '</div>';
-    }).join("");
-
-    function openCat(i){
-      var c = cats[i];
-      if(!c) return;
-      catName.textContent = (c.getAttribute("data-icon") || "") + " " + (c.getAttribute("data-title") || "");
-      body.innerHTML = Array.prototype.map.call(c.querySelectorAll(".dhikr"), function(a){ return a.outerHTML; }).join("");
-      reader.classList.add("active");
-      body.scrollTop = 0;
-    }
-
-    Array.prototype.forEach.call(grid.querySelectorAll(".athcard"), function(card){
-      var i = parseInt(card.getAttribute("data-i"), 10);
-      card.addEventListener("click", function(){ openCat(i); });
-      card.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openCat(i); } });
-    });
-
-    document.getElementById("ath-home").addEventListener("click", function(){ location.href = "/"; });
-    document.getElementById("ath-tolist").addEventListener("click", function(){ reader.classList.remove("active"); });
-
-    if(search){
-      search.addEventListener("input", function(){
-        var q = search.value.trim();
-        Array.prototype.forEach.call(grid.querySelectorAll(".athcard"), function(card){
-          var i = parseInt(card.getAttribute("data-i"), 10);
-          var title = cats[i].getAttribute("data-title") || "";
-          card.style.display = (!q || title.indexOf(q) > -1) ? "" : "none";
-        });
+    if(!grid || !search) return;
+    search.addEventListener("input", function(){
+      var q = search.value.trim();
+      Array.prototype.forEach.call(grid.querySelectorAll(".athcard"), function(card){
+        var title = card.getAttribute("data-title") || card.textContent;
+        card.style.display = (!q || title.indexOf(q) > -1) ? "" : "none";
       });
-    }
+    });
   })();
 
   document.body.classList.add("js-ready");

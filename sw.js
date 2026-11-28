@@ -1,5 +1,5 @@
 /* أذكارك - Service Worker (offline-first, multi-page) */
-const CACHE = "athkark-v19";
+const CACHE = "athkark-v20";
 const ASSETS = [
   "/",
   "/index.html",
@@ -9,6 +9,23 @@ const ASSETS = [
   "/SabahAthkar/",
   "/MasaaAthkar/",
   "/Athkar/",
+  "/Athkar/Istiqadh/",
+  "/Athkar/Libs/",
+  "/Athkar/Khala/",
+  "/Athkar/Wudu/",
+  "/Athkar/Adhan/",
+  "/Athkar/ToMasjid/",
+  "/Athkar/Masjid/",
+  "/Athkar/AfterSalah/",
+  "/Athkar/Taam/",
+  "/Athkar/Manzil/",
+  "/Athkar/Safar/",
+  "/Athkar/Nawm/",
+  "/Athkar/Hamm/",
+  "/Athkar/Marad/",
+  "/Athkar/Matar/",
+  "/Athkar/Istikhara/",
+  "/Athkar/Mukhtara/",
   "/QuranReading/",
   "/QuranListening/",
   "/Sadaqah/",

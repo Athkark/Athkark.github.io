@@ -1,5 +1,5 @@
 /* أذكارك - Service Worker (offline-first, multi-page) */
-const CACHE = "athkark-v16";
+const CACHE = "athkark-v17";
 const ASSETS = [
   "/",
   "/index.html",

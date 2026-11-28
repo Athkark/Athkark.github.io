@@ -308,6 +308,14 @@
   .ath-body .count-label{margin-bottom:6px;}
   body.js-ready .athkar-source{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
 
+  /* ---------- Link-style buttons + FAQ ---------- */
+  a.choice,a.home-btn{text-decoration:none;}
+  .faq-sec{max-width:620px;margin:0 auto;padding:6px 16px 44px;}
+  .faq-sec h2{font-size:1.5rem;text-align:center;margin:12px 0 14px;}
+  .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-3d);padding:14px 18px;margin:10px 0;}
+  .faq-item h3{font-size:1.08rem;margin:0 0 6px;color:var(--text);}
+  .faq-item p{margin:0;color:var(--text-soft);line-height:1.9;}
+
   /* When JS is active, hide the static reading list visually but keep it for crawlers */
   body.js-ready .seo-content{
     position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;

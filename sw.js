@@ -1,11 +1,13 @@
 /* أذكارك - Service Worker (offline-first, multi-page) */
-const CACHE = "athkark-v18";
+const CACHE = "athkark-v19";
 const ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
   "/manifest.json",
+  "/SabahAthkar/",
+  "/MasaaAthkar/",
   "/Athkar/",
   "/QuranReading/",
   "/QuranListening/",

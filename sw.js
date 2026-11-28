@@ -1,5 +1,5 @@
 /* أذكارك - Service Worker (offline-first, multi-page) */
-const CACHE = "athkark-v20";
+const CACHE = "athkark-v21";
 const ASSETS = [
   "/",
   "/index.html",
@@ -29,6 +29,7 @@ const ASSETS = [
   "/QuranReading/",
   "/QuranListening/",
   "/Sadaqah/",
+  "/FAQ/",
   "/Aboutus/",
   "/logo.png",
   "/cover.jpg",
